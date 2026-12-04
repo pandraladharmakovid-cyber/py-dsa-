@@ -359,3 +359,179 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# STRING PROBLEM 11 - ISOMORPHIC STRINGS
+
+
+class Solution:
+    def isIsomorphic(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+
+        mapping = {}
+        used = set()
+
+        for a, b in zip(s, t):
+            if a in mapping:
+                if mapping[a] != b:
+                    return False
+            else:
+                if b in used:
+                    return False
+                mapping[a] = b
+                used.add(b)
+
+        return True
+
+
+def main():
+    s = input().strip()
+    t = input().strip()
+
+    sol = Solution()
+    result = sol.isIsomorphic(s, t)
+
+    print("true" if result else "false")
+
+
+if __name__ == "__main__":
+    main()
+
+
+# STRING PROBLEM 12 - ADD BINARY
+
+
+class Solution:
+    def addBinary(self, a: str, b: str) -> str:
+        i = len(a) - 1
+        j = len(b) - 1
+        carry = 0
+        result = []
+
+        while i >= 0 or j >= 0 or carry:
+            total = carry
+
+            if i >= 0:
+                total += int(a[i])
+                i -= 1
+
+            if j >= 0:
+                total += int(b[j])
+                j -= 1
+
+            result.append(str(total % 2))
+            carry = total // 2
+
+        return "".join(reversed(result))
+
+
+def main():
+    a = input().strip()
+    b = input().strip()
+
+    sol = Solution()
+    result = sol.addBinary(a, b)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
+
+
+# STRING PROBLEM 13 - COUNT AND SAY
+
+
+class Solution:
+    def countAndSay(self, n: int) -> str:
+        current = "1"
+
+        for _ in range(1, n):
+            result = ""
+            count = 1
+
+            for i in range(1, len(current)):
+                if current[i] == current[i - 1]:
+                    count += 1
+                else:
+                    result += str(count) + current[i - 1]
+                    count = 1
+
+            result += str(count) + current[-1]
+            current = result
+
+        return current
+
+
+def main():
+    n = int(input())
+
+    sol = Solution()
+    result = sol.countAndSay(n)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
+
+
+# STRING PROBLEM 14 - EXCEL SHEET COLUMN TITLE
+
+
+class Solution:
+    def convertToTitle(self, columnNumber: int) -> str:
+        result = ""
+
+        while columnNumber > 0:
+            columnNumber -= 1
+            result = chr(ord('A') + columnNumber % 26) + result
+            columnNumber //= 26
+
+        return result
+
+
+def main():
+    columnNumber = int(input())
+
+    sol = Solution()
+    result = sol.convertToTitle(columnNumber)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
+
+
+# STRING PROBLEM 15 - RANSOM NOTE
+
+
+class Solution:
+    def canConstruct(self, ransomNote: str, magazine: str) -> bool:
+        count = [0] * 26
+
+        for ch in magazine:
+            count[ord(ch) - ord('a')] += 1
+
+        for ch in ransomNote:
+            count[ord(ch) - ord('a')] -= 1
+
+            if count[ord(ch) - ord('a')] < 0:
+                return False
+
+        return True
+
+
+def main():
+    ransomNote = input().strip()
+    magazine = input().strip()
+
+    sol = Solution()
+    result = sol.canConstruct(ransomNote, magazine)
+
+    print("true" if result else "false")
+
+
+if __name__ == "__main__":
+    main()
