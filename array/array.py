@@ -272,3 +272,63 @@ nums = list(map(int, input().split()))
 result = move_zeroes(nums)
 
 print(*result)
+
+
+# Q12 - CONTAINS DUPLICATE II
+
+
+def contains_nearby_duplicate(nums, k):
+    seen = {}
+
+    for i in range(len(nums)):
+        if nums[i] in seen and i - seen[nums[i]] <= k:
+            return True
+
+        seen[nums[i]] = i
+
+    return False
+
+
+n = int(input())
+k = int(input())
+nums = list(map(int, input().split()))
+
+print("true" if contains_nearby_duplicate(nums, k) else "false")
+
+
+# Q13 - MAXIMUM PRODUCT OF TWO ELEMENTS IN AN ARRAY
+
+
+def max_product(nums):
+    nums.sort()
+
+    return nums[-1] * nums[-2]
+
+
+n = int(input())
+nums = list(map(int, input().split()))
+
+print(max_product(nums))
+
+
+# Q14 - REMOVE ELEMENT
+
+
+def remove_element(nums, val):
+    i = 0
+
+    for num in nums:
+        if num != val:
+            nums[i] = num
+            i += 1
+
+    return i
+
+
+n = int(input())
+val = int(input())
+nums = list(map(int, input().split()))
+
+result = remove_element(nums, val)
+
+print(result)
