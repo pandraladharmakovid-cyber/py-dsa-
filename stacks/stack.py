@@ -298,3 +298,112 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# Problem 9 — Daily Temperatures
+
+
+class Solution:
+    def dailyTemperatures(self, temperatures: list[int]) -> list[int]:
+        n = len(temperatures)
+        answer = [0] * n
+        stack = []
+
+        for i in range(n):
+            while stack and temperatures[i] > temperatures[stack[-1]]:
+                previous = stack.pop()
+                answer[previous] = i - previous
+
+            stack.append(i)
+
+        return answer
+
+
+def main():
+    n = int(input())
+    temperatures = list(map(int, input().split()))
+
+    sol = Solution()
+    result = sol.dailyTemperatures(temperatures)
+
+    print(' '.join(map(str, result)))
+
+
+if __name__ == "__main__":
+    main()
+
+
+# Problem 10 — Longest Valid Parentheses
+
+
+class Solution:
+    def longestValidParentheses(self, s: str) -> int:
+        stack = [-1]
+        longest = 0
+
+        for i in range(len(s)):
+            if s[i] == '(':
+                stack.append(i)
+            else:
+                stack.pop()
+
+                if not stack:
+                    stack.append(i)
+                else:
+                    longest = max(longest, i - stack[-1])
+
+        return longest
+
+
+def main():
+    s = input().strip()
+
+    sol = Solution()
+    result = sol.longestValidParentheses(s)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
+
+
+# Problem 11 — Asteroid Collision
+
+
+class Solution:
+    def asteroidCollision(self, asteroids: list[int]) -> list[int]:
+        stack = []
+
+        for asteroid in asteroids:
+            destroyed = False
+
+            while stack and asteroid < 0 < stack[-1]:
+                if asteroid == -stack[-1]:
+                    stack.pop()
+                    destroyed = True
+                    break
+                elif -asteroid > stack[-1]:
+                    stack.pop()
+                else:
+                    destroyed = True
+                    break
+
+            if not destroyed:
+                stack.append(asteroid)
+
+        return stack
+
+
+def main():
+    n = int(input())
+    asteroids = list(map(int, input().split()))
+
+    sol = Solution()
+    result = sol.asteroidCollision(asteroids)
+
+    print(' '.join(map(str, result)))
+
+
+if __name__ == "__main__":
+    main()
