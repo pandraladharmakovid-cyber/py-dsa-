@@ -347,3 +347,120 @@ def main_10():
 
 if __name__ == "__main__":
     main_10()
+
+
+# Problem 11: Merge K Sorted Lists
+
+import heapq
+
+class Solution11:
+    def mergeKLists(self, lists: list[list[int]]) -> list[int]:
+        heap = []
+
+        for i in range(len(lists)):
+            if lists[i]:
+                heapq.heappush(heap, (lists[i][0], i, 0))
+
+        result = []
+
+        while heap:
+            val, i, j = heapq.heappop(heap)
+            result.append(val)
+
+            if j + 1 < len(lists[i]):
+                heapq.heappush(heap, (lists[i][j + 1], i, j + 1))
+
+        return result
+
+def main_11():
+    k = int(input())
+    lists = []
+
+    for _ in range(k):
+        row = list(map(int, input().split()))
+        lists.append(row)
+
+    sol = Solution11()
+    result = sol.mergeKLists(lists)
+
+    print(' '.join(map(str, result)))
+
+if __name__ == "__main__":
+    main_11()
+
+
+# Problem 12: Task Scheduler
+
+import heapq
+
+class Solution12:
+    def leastInterval(self, tasks: list[str], n: int) -> int:
+        counts = {}
+
+        for task in tasks:
+            counts[task] = counts.get(task, 0) + 1
+
+        max_count = max(counts.values())
+        max_tasks = sum(1 for c in counts.values() if c == max_count)
+
+        return max((max_count - 1) * (n + 1) + max_tasks, len(tasks))
+
+def main_12():
+    line1 = input().split()
+    n, k = int(line1[0]), int(line1[1])
+
+    tasks = input().split()
+
+    sol = Solution12()
+    result = sol.leastInterval(tasks, k)
+
+    print(result)
+
+if __name__ == "__main__":
+    main_12()
+
+
+# Problem 13: Maximum Number of Events That Can Be Attended
+
+import heapq
+
+class Solution13:
+    def maxEvents(self, events: list[list[int]]) -> int:
+        events.sort(key=lambda e: e[0])
+
+        heap = []
+        result = 0
+        i = 0
+        n = len(events)
+
+        last_day = events[-1][1] if events else 0
+
+        for day in range(1, last_day + 1):
+            while i < n and events[i][0] <= day:
+                heapq.heappush(heap, events[i][1])
+                i += 1
+
+            while heap and heap[0] < day:
+                heapq.heappop(heap)
+
+            if heap:
+                heapq.heappop(heap)
+                result += 1
+
+        return result
+
+def main_13():
+    n = int(input())
+    events = []
+
+    for _ in range(n):
+        start, end = map(int, input().split())
+        events.append([start, end])
+
+    sol = Solution13()
+    result = sol.maxEvents(events)
+
+    print(result)
+
+if __name__ == "__main__":
+    main_13()
