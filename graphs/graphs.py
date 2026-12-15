@@ -285,4 +285,152 @@ def main():
 if __name__ == "__main__":
     main()
 
+
+# problem 9
+
+class Solution:
+    def numIslands(self, grid: list[list[str]]) -> int:
+        # start your solution
+        if not grid:
+            return 0
+
+        rows = len(grid)
+        cols = len(grid[0])
+        count = 0
+
+        for r in range(rows):
+            for c in range(cols):
+                if grid[r][c] == '1':
+                    count += 1
+                    stack = [(r, c)]
+                    grid[r][c] = '0'
+
+                    while stack:
+                        cr, cc = stack.pop()
+
+                        for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                            nr, nc = cr + dr, cc + dc
+
+                            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == '1':
+                                grid[nr][nc] = '0'
+                                stack.append((nr, nc))
+
+        return count
+        # end your solution
+
+def main():
+    m, n = map(int, input().split())
+    grid = []
+    for _ in range(m):
+        row = list(input().strip())
+        grid.append(row)
+
+    sol = Solution()
+    print(sol.numIslands(grid))
+
+if __name__ == "__main__":
+    main()
+
+
+# problem 10
+
+class Solution:
+    def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
+        # start your solution
+        adj = [[] for _ in range(numCourses)]
+
+        for course, pre in prerequisites:
+            adj[pre].append(course)
+
+        visited = [0] * numCourses
+
+        def dfs(course):
+            if visited[course] == 1:
+                return False
+
+            if visited[course] == 2:
+                return True
+
+            visited[course] = 1
+
+            for next_course in adj[course]:
+                if not dfs(next_course):
+                    return False
+
+            visited[course] = 2
+            return True
+
+        for course in range(numCourses):
+            if not dfs(course):
+                return False
+
+        return True
+        # end your solution
+
+def main():
+    n, p = map(int, input().split())
+    prerequisites = []
+    for _ in range(p):
+        a, b = map(int, input().split())
+        prerequisites.append([a, b])
+
+    sol = Solution()
+    print("true" if sol.canFinish(n, prerequisites) else "false")
+
+if __name__ == "__main__":
+    main()
+
+
+# problem 11
+
+from collections import deque
+
+class Solution:
+    def minutesToRot(self, grid: list[list[int]]) -> int:
+        # start your solution
+        rows = len(grid)
+        cols = len(grid[0])
+
+        queue = deque()
+        fresh = 0
+
+        for r in range(rows):
+            for c in range(cols):
+                if grid[r][c] == 2:
+                    queue.append((r, c))
+                elif grid[r][c] == 1:
+                    fresh += 1
+
+        minutes = 0
+
+        while queue and fresh:
+            minutes += 1
+
+            for _ in range(len(queue)):
+                r, c = queue.popleft()
+
+                for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                    nr, nc = r + dr, c + dc
+
+                    if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 1:
+                        grid[nr][nc] = 2
+                        fresh -= 1
+                        queue.append((nr, nc))
+
+        return minutes if fresh == 0 else -1
+        # end your solution
+
+def main():
+    m, n = map(int, input().split())
+    grid = []
+    for _ in range(m):
+        row = list(map(int, input().split()))
+        grid.append(row)
+
+    sol = Solution()
+    print(sol.minutesToRot(grid))
+
+if __name__ == "__main__":
+    main()
+
     
