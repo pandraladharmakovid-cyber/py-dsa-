@@ -844,3 +844,183 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+
+def middleNode(head):
+    slow = head
+    fast = head
+
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+
+    return slow
+
+
+def buildList(arr):
+    if not arr:
+        return None
+
+    head = ListNode(arr[0])
+    cur = head
+
+    for x in arr[1:]:
+        cur.next = ListNode(x)
+        cur = cur.next
+
+    return head
+
+
+def printList(head):
+    result = []
+
+    while head:
+        result.append(str(head.val))
+        head = head.next
+
+    print(" ".join(result))
+
+
+def main():
+    n = int(input())
+
+    if n == 0:
+        print("empty")
+        return
+
+    arr = list(map(int, input().split()))
+    head = buildList(arr)
+
+    result = middleNode(head)
+
+    printList(result)
+
+
+if __name__ == "__main__":
+    main()
+
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+
+def removeNthFromEnd(head, n):
+    dummy = ListNode(0)
+    dummy.next = head
+
+    fast = dummy
+    slow = dummy
+
+    for _ in range(n):
+        fast = fast.next
+
+    while fast.next:
+        fast = fast.next
+        slow = slow.next
+
+    slow.next = slow.next.next
+
+    return dummy.next
+
+
+def buildList(arr):
+    if not arr:
+        return None
+
+    head = ListNode(arr[0])
+    cur = head
+
+    for x in arr[1:]:
+        cur.next = ListNode(x)
+        cur = cur.next
+
+    return head
+
+
+def printList(head):
+    result = []
+
+    while head:
+        result.append(str(head.val))
+        head = head.next
+
+    print(" ".join(result))
+
+
+def main():
+    n = int(input())
+    m = int(input())
+
+    if n == 0:
+        print("empty")
+        return
+
+    arr = list(map(int, input().split()))
+    head = buildList(arr)
+
+    head = removeNthFromEnd(head, m)
+
+    printList(head)
+
+
+if __name__ == "__main__":
+    main()
+
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+
+def hasCycle(head):
+    slow = head
+    fast = head
+
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+
+        if slow is fast:
+            return True
+
+    return False
+
+
+def buildList(arr):
+    if not arr:
+        return None
+
+    head = ListNode(arr[0])
+    cur = head
+
+    for x in arr[1:]:
+        cur.next = ListNode(x)
+        cur = cur.next
+
+    return head
+
+
+def main():
+    n = int(input())
+
+    if n == 0:
+        print("true")
+        return
+
+    arr = list(map(int, input().split()))
+    head = buildList(arr)
+
+    print("true" if hasCycle(head) else "false")
+
+
+if __name__ == "__main__":
+    main()
