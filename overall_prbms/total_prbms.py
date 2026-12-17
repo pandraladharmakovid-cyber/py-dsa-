@@ -352,3 +352,411 @@ arr = list(map(int, input().split()))[:n]
 element = int(input())
 
 print(count_occurrences(arr, element))
+
+
+from enum import Enum
+from typing import List, Optional
+
+
+class Color(Enum):
+    RED = 1
+    BLACK = 2
+
+
+class RBNode:
+    def __init__(
+        self,
+        key: int,
+        color: Color = Color.RED,
+        left: Optional["RBNode"] = None,
+        right: Optional["RBNode"] = None,
+        parent: Optional["RBNode"] = None,
+    ):
+        self.key = key
+        self.color = color
+        self.left = left
+        self.right = right
+        self.parent = parent
+
+    def __repr__(self) -> str:
+        c = "R" if self.color == Color.RED else "B"
+        return f"{self.key}({c})"
+
+
+class RedBlackTree:
+    def __init__(self):
+        # Shared sentinel NIL node to simplify boundary checks
+        self.NIL = RBNode(key=0, color=Color.BLACK)
+        self.root = self.NIL
+
+    # ------------------------------------------------------------------
+    # Search & Traversal Helpers
+    # ------------------------------------------------------------------
+
+    def search(self, key: int) -> Optional[RBNode]:
+        """Returns the node with the given key, or None if not found."""
+        curr = self.root
+        while curr != self.NIL:
+            if key == curr.key:
+                return curr
+            elif key < curr.key:
+                curr = curr.left
+            else:
+                curr = curr.right
+        return None
+
+    def minimum(self, node: RBNode) -> RBNode:
+        """Returns the node with the smallest key in the given subtree."""
+        while node.left != self.NIL:
+            node = node.left
+        return node
+
+    def maximum(self, node: RBNode) -> RBNode:
+        """Returns the node with the largest key in the given subtree."""
+        while node.right != self.NIL:
+            node = node.right
+        return node
+
+    def inorder_traversal(self) -> List[int]:
+        """Returns all keys in sorted order."""
+        result: List[int] = []
+
+        def _inorder(node: RBNode) -> None:
+            if node != self.NIL:
+                _inorder(node.left)
+                result.append(node.key)
+                _inorder(node.right)
+
+        _inorder(self.root)
+        return result
+
+    # ------------------------------------------------------------------
+    # Rotations
+    # ------------------------------------------------------------------
+
+    def left_rotate(self, x: RBNode) -> None:
+        """Performs a left rotation around node x."""
+        y = x.right
+        x.right = y.left
+
+        if y.left != self.NIL:
+            y.left.parent = x
+
+        y.parent = x.parent
+
+        if x.parent is None:
+            self.root = y
+        elif x == x.parent.left:
+            x.parent.left = y
+        else:
+            x.parent.right = y
+
+        y.left = x
+        x.parent = y
+
+    def right_rotate(self, x: RBNode) -> None:
+        """Performs a right rotation around node x."""
+        y = x.left
+        x.left = y.right
+
+        if y.right != self.NIL:
+            y.right.parent = x
+
+        y.parent = x.parent
+
+        if x.parent is None:
+            self.root = y
+        elif x == x.parent.right:
+            x.parent.right = y
+        else:
+            x.parent.left = y
+
+        y.right = x
+        x.parent = y
+
+    # ------------------------------------------------------------------
+    # Insertion & Rebalancing
+    # ------------------------------------------------------------------
+
+    def insert(self, key: int) -> None:
+        """Inserts a new key and restores Red-Black Tree properties."""
+        new_node = RBNode(
+            key=key,
+            color=Color.RED,
+            left=self.NIL,
+            right=self.NIL,
+            parent=None,
+        )
+
+        parent: Optional[RBNode] = None
+        curr = self.root
+
+        while curr != self.NIL:
+            parent = curr
+            if new_node.key < curr.key:
+                curr = curr.left
+            elif new_node.key > curr.key:
+                curr = curr.right
+            else:
+                # Duplicate keys ignored
+                return
+
+        new_node.parent = parent
+
+        if parent is None:
+            self.root = new_node
+        elif new_node.key < parent.key:
+            parent.left = new_node
+        else:
+            parent.right = new_node
+
+        # If new node is root, color it black and finish
+        if new_node.parent is None:
+            new_node.color = Color.BLACK
+            return
+
+        # If grandparent is None, no violation is possible
+        if new_node.parent.parent is None:
+            return
+
+        self._fix_insert(new_node)
+
+    def _fix_insert(self, k: RBNode) -> None:
+        """Fixes red-red violations after insertion."""
+        while k.parent is not None and k.parent.color == Color.RED:
+            grandparent = k.parent.parent
+
+            if k.parent == grandparent.right:
+                uncle = grandparent.left
+
+                # Case 1: Uncle is RED -> recolor and move up
+                if uncle.color == Color.RED:
+                    uncle.color = Color.BLACK
+                    k.parent.color = Color.BLACK
+                    grandparent.color = Color.RED
+                    k = grandparent
+                else:
+                    # Case 2: k is left child -> right rotate parent
+                    if k == k.parent.left:
+                        k = k.parent
+                        self.right_rotate(k)
+
+                    # Case 3: k is right child -> recolor and left rotate grandparent
+                    k.parent.color = Color.BLACK
+                    grandparent.color = Color.RED
+                    self.left_rotate(grandparent)
+            else:
+                uncle = grandparent.right
+
+                # Mirror Case 1: Uncle is RED
+                if uncle.color == Color.RED:
+                    uncle.color = Color.BLACK
+                    k.parent.color = Color.BLACK
+                    grandparent.color = Color.RED
+                    k = grandparent
+                else:
+                    # Mirror Case 2: k is right child -> left rotate parent
+                    if k == k.parent.right:
+                        k = k.parent
+                        self.left_rotate(k)
+
+                    # Mirror Case 3: k is left child -> recolor and right rotate grandparent
+                    k.parent.color = Color.BLACK
+                    grandparent.color = Color.RED
+                    self.right_rotate(grandparent)
+
+            if k == self.root:
+                break
+
+        self.root.color = Color.BLACK
+
+    # ------------------------------------------------------------------
+    # Deletion & Rebalancing
+    # ------------------------------------------------------------------
+
+    def _transplant(self, u: RBNode, v: RBNode) -> None:
+        """Replaces subtree rooted at u with subtree rooted at v."""
+        if u.parent is None:
+            self.root = v
+        elif u == u.parent.left:
+            u.parent.left = v
+        else:
+            u.parent.right = v
+        v.parent = u.parent
+
+    def delete(self, key: int) -> bool:
+        """Deletes a key from the tree. Returns True if deleted, False if not found."""
+        z = self.search(key)
+        if z is None:
+            return False
+
+        y = z
+        y_original_color = y.color
+
+        if z.left == self.NIL:
+            x = z.right
+            self._transplant(z, z.right)
+        elif z.right == self.NIL:
+            x = z.left
+            self._transplant(z, z.left)
+        else:
+            # Find in-order successor
+            y = self.minimum(z.right)
+            y_original_color = y.color
+            x = y.right
+
+            if y.parent == z:
+                x.parent = y
+            else:
+                self._transplant(y, y.right)
+                y.right = z.right
+                y.right.parent = y
+
+            self._transplant(z, y)
+            y.left = z.left
+            y.left.parent = y
+            y.color = z.color
+
+        if y_original_color == Color.BLACK:
+            self._fix_delete(x)
+
+        return True
+
+    def _fix_delete(self, x: RBNode) -> None:
+        """Restores black-height and red-black invariants after deletion."""
+        while x != self.root and x.color == Color.BLACK:
+            if x == x.parent.left:
+                sibling = x.parent.right
+
+                # Case 1: Sibling is RED
+                if sibling.color == Color.RED:
+                    sibling.color = Color.BLACK
+                    x.parent.color = Color.RED
+                    self.left_rotate(x.parent)
+                    sibling = x.parent.right
+
+                # Case 2: Sibling's children are both BLACK
+                if (
+                    sibling.left.color == Color.BLACK
+                    and sibling.right.color == Color.BLACK
+                ):
+                    sibling.color = Color.RED
+                    x = x.parent
+                else:
+                    # Case 3: Sibling's right child is BLACK, left is RED
+                    if sibling.right.color == Color.BLACK:
+                        sibling.left.color = Color.BLACK
+                        sibling.color = Color.RED
+                        self.right_rotate(sibling)
+                        sibling = x.parent.right
+
+                    # Case 4: Sibling's right child is RED
+                    sibling.color = x.parent.color
+                    x.parent.color = Color.BLACK
+                    sibling.right.color = Color.BLACK
+                    self.left_rotate(x.parent)
+                    x = self.root
+            else:
+                sibling = x.parent.left
+
+                # Mirror Case 1: Sibling is RED
+                if sibling.color == Color.RED:
+                    sibling.color = Color.BLACK
+                    x.parent.color = Color.RED
+                    self.right_rotate(x.parent)
+                    sibling = x.parent.left
+
+                # Mirror Case 2: Sibling's children are both BLACK
+                if (
+                    sibling.right.color == Color.BLACK
+                    and sibling.left.color == Color.BLACK
+                ):
+                    sibling.color = Color.RED
+                    x = x.parent
+                else:
+                    # Mirror Case 3: Sibling's left child is BLACK, right is RED
+                    if sibling.left.color == Color.BLACK:
+                        sibling.right.color = Color.BLACK
+                        sibling.color = Color.RED
+                        self.left_rotate(sibling)
+                        sibling = x.parent.left
+
+                    # Mirror Case 4: Sibling's left child is RED
+                    sibling.color = x.parent.color
+                    x.parent.color = Color.BLACK
+                    sibling.left.color = Color.BLACK
+                    self.right_rotate(x.parent)
+                    x = self.root
+
+        x.color = Color.BLACK
+
+    # ------------------------------------------------------------------
+    # Validation & Debugging
+    # ------------------------------------------------------------------
+
+    def validate(self) -> bool:
+        """Verifies all 5 Red-Black Tree invariants."""
+        if self.root == self.NIL:
+            return True
+        if self.root.color != Color.BLACK:
+            return False
+
+        def _check(node: RBNode) -> int:
+            if node == self.NIL:
+                return 1
+
+            # Check no consecutive red nodes
+            if node.color == Color.RED:
+                if (
+                    node.left.color == Color.RED
+                    or node.right.color == Color.RED
+                ):
+                    raise ValueError(f"Red-Red violation at node {node.key}")
+
+            left_bh = _check(node.left)
+            right_bh = _check(node.right)
+
+            if left_bh != right_bh:
+                raise ValueError(f"Black-height mismatch at node {node.key}")
+
+            return left_bh + (1 if node.color == Color.BLACK else 0)
+
+        _check(self.root)
+        return True
+
+    def print_tree(self) -> None:
+        """Prints the tree structure sideways."""
+        def _print(node: RBNode, indent: str, is_right: bool) -> None:
+            if node != self.NIL:
+                _print(node.right, indent + ("        " if is_right else " |      "), True)
+                branch = " /---- " if is_right else " \\---- "
+                print(indent + branch + repr(node))
+                _print(node.left, indent + (" |      " if is_right else "        "), False)
+
+        if self.root == self.NIL:
+            print("<empty tree>")
+        else:
+            _print(self.root, "", True)
+
+
+# ----------------------------------------------------------------------
+# Example Usage & Verification
+# ----------------------------------------------------------------------
+if __name__ == "__main__":
+    rbt = RedBlackTree()
+    values = [20, 15, 25, 10, 5, 1, 30, 35, 40, 22, 18, 12]
+
+    for val in values:
+        rbt.insert(val)
+
+    print("In-order after inserts:", rbt.inorder_traversal())
+    print("Tree valid:", rbt.validate())
+    print("\nTree structure:")
+    rbt.print_tree()
+
+    for target in [15, 20, 1]:
+        rbt.delete(target)
+        assert rbt.validate(), f"Invariant broken after deleting {target}"
+
+    print("\nIn-order after deleting 15, 20, 1:", rbt.inorder_traversal())
+    print("Tree valid:", rbt.validate())
