@@ -500,3 +500,100 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# problem 15
+# Sqrt(x)
+
+class Solution:
+    def mySqrt(self, x: int) -> int:
+        if x == 0:
+            return 0
+
+        left = 1
+        right = x
+
+        while left <= right:
+            mid = (left + right) // 2
+
+            if mid * mid == x:
+                return mid
+            elif mid * mid < x:
+                left = mid + 1
+            else:
+                right = mid - 1
+
+        return right
+
+
+def main():
+    x = int(input())
+
+    sol = Solution()
+    result = sol.mySqrt(x)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
+
+
+# problem 16
+# Search Insert Position
+
+class Solution:
+    def searchInsert(self, nums: list[int], target: int) -> int:
+        left = 0
+        right = len(nums) - 1
+
+        while left <= right:
+            mid = (left + right) // 2
+
+            if nums[mid] == target:
+                return mid
+            elif nums[mid] < target:
+                left = mid + 1
+            else:
+                right = mid - 1
+
+        return left
+
+
+def main():
+    n = int(input())
+    target = int(input())
+    nums = list(map(int, input().split()))
+
+    sol = Solution()
+    result = sol.searchInsert(nums, target)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
+
+
+# problem 17
+# Quick Sort
+
+def quicksort(a):
+    if len(a) <= 1:
+        return a
+
+    pivot = a[len(a) // 2]
+    left = [x for x in a if x < pivot]
+    mid = [x for x in a if x == pivot]
+    right = [x for x in a if x > pivot]
+
+    return quicksort(left) + mid + quicksort(right)
+
+
+def main():
+    a = list(map(int, input().split()))
+    print(quicksort(a))
+
+
+if __name__ == "__main__":
+    main()
