@@ -597,3 +597,62 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# problem 18
+# Find Minimum in Rotated Sorted Array
+
+class Solution:
+    def findMin(self, nums: list[int]) -> int:
+        left = 0
+        right = len(nums) - 1
+
+        while left < right:
+            mid = (left + right) // 2
+
+            if nums[mid] > nums[right]:
+                left = mid + 1
+            else:
+                right = mid
+
+        return nums[left]
+
+
+def main():
+    n = int(input())
+    nums = list(map(int, input().split()))
+
+    sol = Solution()
+    result = sol.findMin(nums)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
+
+
+# problem 19
+# Insertion Sort
+
+def insertionsort(a):
+    for i in range(1, len(a)):
+        key = a[i]
+        j = i - 1
+
+        while j >= 0 and a[j] > key:
+            a[j + 1] = a[j]
+            j -= 1
+
+        a[j + 1] = key
+
+    return a
+
+
+def main():
+    a = list(map(int, input().split()))
+    print(insertionsort(a))
+
+
+if __name__ == "__main__":
+    main()
