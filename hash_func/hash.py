@@ -271,3 +271,73 @@ def main_10():
 
 if __name__ == "__main__":
     main_10()
+
+
+# Problem 11: Number of Good Pairs (Warehouse Inventory Matching Count)
+class Solution11:
+    def numIdenticalPairs(self, nums: list[int]) -> int:
+        counts = {}
+        count = 0
+        for num in nums:
+            counts[num] = counts.get(num, 0) + 1
+            count += counts[num] - 1
+        return count
+
+def main_11():
+    import sys
+    input_data = sys.stdin.read().split()
+    if not input_data:
+        print(0)
+        return
+    nums = [int(x) for x in input_data]
+    sol = Solution11()
+    print(sol.numIdenticalPairs(nums))
+
+if __name__ == "__main__":
+    main_11()
+
+
+# Problem 12: Unique Number of Occurrences (Sensor Reading Frequency Check)
+class Solution12:
+    def uniqueOccurrences(self, arr: list[int]) -> bool:
+        counts = {}
+        for num in arr:
+            counts[num] = counts.get(num, 0) + 1
+        return len(counts) == len(set(counts.values()))
+
+def main_12():
+    import sys
+    input_data = sys.stdin.read().split()
+    if not input_data:
+        print("false")
+        return
+    arr = [int(x) for x in input_data]
+    sol = Solution12()
+    result = sol.uniqueOccurrences(arr)
+    print("true" if result else "false")
+
+if __name__ == "__main__":
+    main_12()
+
+
+# Problem 13: Longest Substring Without Repeating Characters (Secure Token Segment)
+class Solution13:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        last_index = {}
+        start = 0
+        best = 0
+        for i in range(len(s)):
+            ch = s[i]
+            if ch in last_index and last_index[ch] >= start:
+                start = last_index[ch] + 1
+            last_index[ch] = i
+            best = max(best, i - start + 1)
+        return best
+
+def main_13():
+    s = input()
+    sol = Solution13()
+    print(sol.lengthOfLongestSubstring(s))
+
+if __name__ == "__main__":
+    main_13()
