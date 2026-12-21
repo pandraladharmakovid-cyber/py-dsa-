@@ -520,3 +520,110 @@ def main_problem_10():
     printLevelOrder(root)
 
 
+# Problem 11
+# Sum of Root to Leaf Numbers
+
+
+class SumOfRootToLeafSolution:
+    def sumNumbers(self, root: TreeNode) -> int:
+        if root is None:
+            return 0
+
+        total = 0
+        stack = [(root, root.val)]
+
+        while stack:
+            node, current_sum = stack.pop()
+
+            if node.left is None and node.right is None:
+                total += current_sum
+
+            if node.left is not None:
+                stack.append((node.left, current_sum * 10 + node.left.val))
+
+            if node.right is not None:
+                stack.append((node.right, current_sum * 10 + node.right.val))
+
+        return total
+
+
+def main_problem_11():
+    values = input().split()
+
+    root = buildTree(values)
+
+    sol = SumOfRootToLeafSolution()
+
+    result = sol.sumNumbers(root)
+
+    print(result)
+
+
+# Problem 12
+# Lowest Common Ancestor of a Binary Tree
+
+
+class LowestCommonAncestorSolution:
+    def lowestCommonAncestor(self, root: TreeNode, p: int, q: int) -> TreeNode:
+        if root is None or root.val == p or root.val == q:
+            return root
+
+        left = self.lowestCommonAncestor(root.left, p, q)
+        right = self.lowestCommonAncestor(root.right, p, q)
+
+        if left and right:
+            return root
+
+        return left if left is not None else right
+
+
+def main_problem_12():
+    values = input().split()
+    p = int(input())
+    q = int(input())
+
+    root = buildTree(values)
+
+    sol = LowestCommonAncestorSolution()
+
+    result = sol.lowestCommonAncestor(root, p, q)
+
+    print(result.val if result is not None else -1)
+
+
+# Problem 13
+# Diameter of Binary Tree
+
+
+class DiameterOfBinaryTreeSolution:
+    def diameterOfBinaryTree(self, root: TreeNode) -> int:
+        self.best = 0
+
+        def dfs(node):
+            if node is None:
+                return 0
+
+            left = dfs(node.left)
+            right = dfs(node.right)
+
+            self.best = max(self.best, left + right)
+
+            return max(left, right) + 1
+
+        dfs(root)
+
+        return self.best
+
+
+def main_problem_13():
+    values = input().split()
+
+    root = buildTree(values)
+
+    sol = DiameterOfBinaryTreeSolution()
+
+    result = sol.diameterOfBinaryTree(root)
+
+    print(result)
+
+
