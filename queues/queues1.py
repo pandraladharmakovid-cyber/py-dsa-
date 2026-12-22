@@ -482,3 +482,162 @@ q.enqueue(20)
 
 print(q.peek())
 print(q.peeklast())
+
+
+#problem 13
+
+class MyQueue:
+    def __init__(self):
+        self.stack1 = []
+        self.stack2 = []
+
+    def push(self, x):
+        self.stack1.append(x)
+
+    def _shift(self):
+        if not self.stack2:
+            while self.stack1:
+                self.stack2.append(self.stack1.pop())
+
+    def pop(self):
+        self._shift()
+        return self.stack2.pop()
+
+    def peek(self):
+        self._shift()
+        return self.stack2[-1]
+
+    def empty(self):
+        return len(self.stack1) == 0 and len(self.stack2) == 0
+
+
+def main():
+    n = int(input())
+    queue = MyQueue()
+
+    for _ in range(n):
+        line = input().split()
+        op = line[0]
+
+        if op == "push":
+            queue.push(int(line[1]))
+        elif op == "pop":
+            print(queue.pop())
+        elif op == "peek":
+            print(queue.peek())
+        elif op == "empty":
+            print("true" if queue.empty() else "false")
+
+
+if __name__ == "__main__":
+    main()
+
+
+#problem 14
+
+from collections import deque
+
+class Solution:
+    def maxSlidingWindow(self, nums: list[int], k: int) -> list[int]:
+        dq = deque()
+        result = []
+
+        for i in range(len(nums)):
+            while dq and dq[0] <= i - k:
+                dq.popleft()
+
+            while dq and nums[dq[-1]] < nums[i]:
+                dq.pop()
+
+            dq.append(i)
+
+            if i >= k - 1:
+                result.append(nums[dq[0]])
+
+        return result
+
+
+def main():
+    line = input().split()
+    n, k = int(line[0]), int(line[1])
+    nums = list(map(int, input().split()))
+
+    sol = Solution()
+    result = sol.maxSlidingWindow(nums, k)
+
+    print(' '.join(map(str, result)))
+
+
+if __name__ == "__main__":
+    main()
+
+
+#problem 15
+
+class MyCircularQueue:
+    def __init__(self, k: int):
+        self.queue = [None] * k
+        self.front = 0
+        self.rear = -1
+        self.size = 0
+        self.capacity = k
+
+    def enQueue(self, value: int) -> bool:
+        if self.isFull():
+            return False
+
+        self.rear = (self.rear + 1) % self.capacity
+        self.queue[self.rear] = value
+        self.size += 1
+
+        return True
+
+    def deQueue(self) -> bool:
+        if self.isEmpty():
+            return False
+
+        self.queue[self.front] = None
+        self.front = (self.front + 1) % self.capacity
+        self.size -= 1
+
+        return True
+
+    def Front(self) -> int:
+        return -1 if self.isEmpty() else self.queue[self.front]
+
+    def Rear(self) -> int:
+        return -1 if self.isEmpty() else self.queue[self.rear]
+
+    def isEmpty(self) -> bool:
+        return self.size == 0
+
+    def isFull(self) -> bool:
+        return self.size == self.capacity
+
+
+def main():
+    k = int(input())
+    n = int(input())
+
+    queue = MyCircularQueue(k)
+
+    for _ in range(n):
+        line = input().split()
+        op = line[0]
+
+        if op == "enQueue":
+            print("true" if queue.enQueue(int(line[1])) else "false")
+        elif op == "deQueue":
+            print("true" if queue.deQueue() else "false")
+        elif op == "Front":
+            print(queue.Front())
+        elif op == "Rear":
+            print(queue.Rear())
+        elif op == "isEmpty":
+            print("true" if queue.isEmpty() else "false")
+        elif op == "isFull":
+            print("true" if queue.isFull() else "false")
+
+
+if __name__ == "__main__":
+    main()
