@@ -931,3 +931,250 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# PROBLEM 11
+# Delete a Node in BST
+
+
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+
+class Solution:
+    def deleteNode(self, root: TreeNode, key: int) -> TreeNode:
+        if root is None:
+            return None
+
+        if key < root.val:
+            root.left = self.deleteNode(root.left, key)
+        elif key > root.val:
+            root.right = self.deleteNode(root.right, key)
+        else:
+            if root.left is None:
+                return root.right
+
+            if root.right is None:
+                return root.left
+
+            successor = root.right
+
+            while successor.left:
+                successor = successor.left
+
+            root.val = successor.val
+            root.right = self.deleteNode(root.right, successor.val)
+
+        return root
+
+
+def buildTree(values):
+    if not values or values[0] == "null":
+        return None
+
+    root = TreeNode(int(values[0]))
+    queue = [root]
+    i = 1
+
+    while queue and i < len(values):
+        node = queue.pop(0)
+
+        if i < len(values) and values[i] != "null":
+            node.left = TreeNode(int(values[i]))
+            queue.append(node.left)
+
+        i += 1
+
+        if i < len(values) and values[i] != "null":
+            node.right = TreeNode(int(values[i]))
+            queue.append(node.right)
+
+        i += 1
+
+    return root
+
+
+def tree_to_list(root):
+    if root is None:
+        return []
+
+    result = []
+    queue = [root]
+
+    while queue:
+        node = queue.pop(0)
+
+        if node:
+            result.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+        else:
+            result.append(-1)
+
+    while result and result[-1] == -1:
+        result.pop()
+
+    return result
+
+
+def main():
+    values = input().split()
+    key = int(input())
+
+    root = buildTree(values)
+
+    solution = Solution()
+    result = solution.deleteNode(root, key)
+
+    output = tree_to_list(result)
+    print(" ".join(map(str, output)))
+
+
+if __name__ == "__main__":
+    main()
+
+
+# PROBLEM 12
+# Range Sum of BST
+
+
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+
+class Solution:
+    def rangeSumBST(self, root: TreeNode, low: int, high: int) -> int:
+        if root is None:
+            return 0
+
+        total = 0
+
+        if low <= root.val <= high:
+            total += root.val
+
+        if root.val > low:
+            total += self.rangeSumBST(root.left, low, high)
+
+        if root.val < high:
+            total += self.rangeSumBST(root.right, low, high)
+
+        return total
+
+
+def buildTree(values):
+    if not values or values[0] == "null":
+        return None
+
+    root = TreeNode(int(values[0]))
+    queue = [root]
+    i = 1
+
+    while queue and i < len(values):
+        node = queue.pop(0)
+
+        if i < len(values) and values[i] != "null":
+            node.left = TreeNode(int(values[i]))
+            queue.append(node.left)
+
+        i += 1
+
+        if i < len(values) and values[i] != "null":
+            node.right = TreeNode(int(values[i]))
+            queue.append(node.right)
+
+        i += 1
+
+    return root
+
+
+def main():
+    values = input().split()
+    low = int(input())
+    high = int(input())
+
+    root = buildTree(values)
+
+    solution = Solution()
+    print(solution.rangeSumBST(root, low, high))
+
+
+if __name__ == "__main__":
+    main()
+
+
+# PROBLEM 13
+# Construct BST from Preorder Traversal
+
+
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+
+class Solution:
+    def bstFromPreorder(self, preorder: list[int]) -> TreeNode:
+        self.index = 0
+
+        def build(lower, upper):
+            if self.index >= len(preorder):
+                return None
+
+            val = preorder[self.index]
+
+            if not (lower < val < upper):
+                return None
+
+            self.index += 1
+
+            node = TreeNode(val)
+            node.left = build(lower, val)
+            node.right = build(val, upper)
+
+            return node
+
+        return build(float('-inf'), float('inf'))
+
+
+def tree_to_list(root):
+    if root is None:
+        return []
+
+    result = []
+    queue = [root]
+
+    while queue:
+        node = queue.pop(0)
+
+        if node:
+            result.append(node.val)
+            queue.append(node.left)
+            queue.append(node.right)
+        else:
+            result.append(-1)
+
+    while result and result[-1] == -1:
+        result.pop()
+
+    return result
+
+
+def main():
+    preorder = list(map(int, input().split()))
+
+    solution = Solution()
+    result = solution.bstFromPreorder(preorder)
+
+    output = tree_to_list(result)
+    print(" ".join(map(str, output)))
+
+
+if __name__ == "__main__":
+    main()
