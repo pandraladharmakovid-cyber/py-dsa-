@@ -407,3 +407,36 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# Problem 12 — Simplify Path
+
+
+class Solution:
+    def simplifyPath(self, path: str) -> str:
+        stack = []
+
+        for part in path.split('/'):
+            if part in ("", "."):
+                continue
+
+            if part == "..":
+                if stack:
+                    stack.pop()
+            else:
+                stack.append(part)
+
+        return '/' + '/'.join(stack)
+
+
+def main():
+    path = input().strip()
+
+    sol = Solution()
+    result = sol.simplifyPath(path)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
