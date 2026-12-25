@@ -332,3 +332,29 @@ nums = list(map(int, input().split()))
 result = remove_element(nums, val)
 
 print(result)
+
+
+# Q15 - MINIMUM SIZE SUBARRAY SUM
+
+
+def min_subarray_len(target, nums):
+    left = 0
+    total = 0
+    min_len = float('inf')
+
+    for right in range(len(nums)):
+        total += nums[right]
+
+        while total >= target:
+            min_len = min(min_len, right - left + 1)
+            total -= nums[left]
+            left += 1
+
+    return min_len if min_len != float('inf') else 0
+
+
+n = int(input())
+target = int(input())
+nums = list(map(int, input().split()))
+
+print(min_subarray_len(target, nums))
