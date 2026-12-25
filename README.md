@@ -1,4 +1,4 @@
-# 🐍 Python DSA practice
+# 🐍 Python DSA Practice
 
 Welcome to my **Python Data Structures and Algorithms (DSA) Practice Repository**.
 
@@ -27,13 +27,25 @@ This repository is used to:
     py-dsa/
     │
     ├── array/
-    │   ├── strings/
-    │   │   └── strings.py
-    │   │
     │   └── array.py
+    │
+    ├── binary_search_tree/
+    │   └── bst.py
     │
     ├── binary_tree/
     │   └── binarytree.py
+    │
+    ├── dynamic_programming/
+    │   └── dp.py
+    │
+    ├── graphs/
+    │   └── graphs.py
+    │
+    ├── hash_func/
+    │   └── hash.py
+    │
+    ├── heaps/
+    │   └── heaps.py
     │
     ├── linked list/
     │   └── linkedlist1.py
@@ -54,6 +66,27 @@ This repository is used to:
     │   └── strings.py
     │
     └── README.md
+
+---
+
+## 📚 Problem Categories
+
+| Folder | Topics Covered |
+|---|---|
+| `array/` | Array manipulation, sliding window, two pointers, Kadane's |
+| `binary_search_tree/` | BST insert/search/delete, range sum, LCA, validation, height |
+| `binary_tree/` | Tree traversal, path sum, flattening, pruning, diameter, LCA |
+| `dynamic_programming/` | 1D & 2D DP, coin change, house robber, grid paths |
+| `graphs/` | DFS/BFS, islands, cycle detection, scheduling, rotting oranges |
+| `hash_func/` | Hash maps, sets, frequency counting, sliding windows |
+| `heaps/` | Min/max heaps, priority queues, median finder, heap merge |
+| `linked list/` | Reverse, palindrome, cycle, merge, sort, middle node |
+| `queues/` | Queue implementations, circular queue, sliding window max |
+| `searching&sorting/` | Binary search, quick/insertion sort, sqrt & search insert |
+| `stacks/` | Stack applications, parentheses, monotonic stack, path simplification |
+| `strings/` | String patterns, palindromes, anagrams, encoding problems |
+
+---
 
 ## 📈 Progress
 
