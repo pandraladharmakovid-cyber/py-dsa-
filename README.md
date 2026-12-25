@@ -1,4 +1,4 @@
-# 🐍 Python DSA Practice
+# 🐍 Python DSA 
 
 Welcome to my **Python Data Structures and Algorithms (DSA) Practice Repository**.
 
