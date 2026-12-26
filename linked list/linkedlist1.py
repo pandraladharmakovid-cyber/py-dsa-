@@ -1091,3 +1091,74 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+
+def mergeTwoLists(list1, list2):
+    dummy = ListNode(0)
+    current = dummy
+
+    while list1 and list2:
+        if list1.val <= list2.val:
+            current.next = list1
+            list1 = list1.next
+        else:
+            current.next = list2
+            list2 = list2.next
+
+        current = current.next
+
+    current.next = list1 if list1 else list2
+
+    return dummy.next
+
+
+def buildList(arr):
+    if not arr:
+        return None
+
+    head = ListNode(arr[0])
+    cur = head
+
+    for x in arr[1:]:
+        cur.next = ListNode(x)
+        cur = cur.next
+
+    return head
+
+
+def printList(head):
+    result = []
+
+    while head:
+        result.append(str(head.val))
+        head = head.next
+
+    print(" ".join(result))
+
+
+def main():
+    n = int(input())
+    m = int(input())
+
+    arr1 = list(map(int, input().split())) if n > 0 else []
+    arr2 = list(map(int, input().split())) if m > 0 else []
+
+    head1 = buildList(arr1)
+    head2 = buildList(arr2)
+
+    result = mergeTwoLists(head1, head2)
+
+    if result is None:
+        print("empty")
+    else:
+        printList(result)
+
+
+if __name__ == "__main__":
+    main()
