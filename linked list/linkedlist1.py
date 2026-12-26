@@ -1162,3 +1162,78 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+
+def detectCycle(head):
+    slow = head
+    fast = head
+
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+
+        if slow is fast:
+            slow = head
+
+            while slow is not fast:
+                slow = slow.next
+                fast = fast.next
+
+            return slow
+
+    return None
+
+
+def buildList(arr):
+    if not arr:
+        return None
+
+    head = ListNode(arr[0])
+    cur = head
+
+    for x in arr[1:]:
+        cur.next = ListNode(x)
+        cur = cur.next
+
+    return head
+
+
+def main():
+    n = int(input())
+
+    if n == 0:
+        print("null")
+        return
+
+    arr = list(map(int, input().split()))
+    pos = int(input())
+
+    head = buildList(arr)
+
+    if pos >= 0:
+        tail = head
+        for _ in range(pos):
+            tail = tail.next
+
+        current = head
+        while tail.next:
+            tail = tail.next
+
+        tail.next = current
+
+    result = detectCycle(head)
+
+    if result is None:
+        print("null")
+    else:
+        print(result.val)
+
+
+if __name__ == "__main__":
+    main()
