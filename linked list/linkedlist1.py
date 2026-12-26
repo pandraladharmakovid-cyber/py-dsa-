@@ -1217,15 +1217,15 @@ def main():
     head = buildList(arr)
 
     if pos >= 0:
-        tail = head
+        cycle_node = head
         for _ in range(pos):
-            tail = tail.next
+            cycle_node = cycle_node.next
 
-        current = head
+        tail = head
         while tail.next:
             tail = tail.next
 
-        tail.next = current
+        tail.next = cycle_node
 
     result = detectCycle(head)
 
