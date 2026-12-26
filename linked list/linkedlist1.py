@@ -1024,3 +1024,70 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+
+def removeElements(head, val):
+    dummy = ListNode(0)
+    dummy.next = head
+    current = dummy
+
+    while current.next:
+        if current.next.val == val:
+            current.next = current.next.next
+        else:
+            current = current.next
+
+    return dummy.next
+
+
+def buildList(arr):
+    if not arr:
+        return None
+
+    head = ListNode(arr[0])
+    cur = head
+
+    for x in arr[1:]:
+        cur.next = ListNode(x)
+        cur = cur.next
+
+    return head
+
+
+def printList(head):
+    result = []
+
+    while head:
+        result.append(str(head.val))
+        head = head.next
+
+    print(" ".join(result))
+
+
+def main():
+    n = int(input())
+
+    if n == 0:
+        print("empty")
+        return
+
+    arr = list(map(int, input().split()))
+    val = int(input())
+    head = buildList(arr)
+
+    head = removeElements(head, val)
+
+    if head is None:
+        print("empty")
+    else:
+        printList(head)
+
+
+if __name__ == "__main__":
+    main()
