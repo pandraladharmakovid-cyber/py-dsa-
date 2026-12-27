@@ -7,7 +7,7 @@ class Solution:
 
     def guess(self, num: int) -> int:
         if num == self.pick:
-            return 1
+            return 0
         if num < self.pick:
             return 1
         return -1
