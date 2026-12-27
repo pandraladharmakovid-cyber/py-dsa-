@@ -38,7 +38,7 @@ def main():
     sol = Solution(pick)
     result = sol.guessNumber(n)
 
-    print(num)
+    print(result)
 
 
 if __name__ == "__main__":
