@@ -719,3 +719,77 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# problem 21
+# Jump Search
+
+import math
+
+
+def jumpsearch(ar, target):
+    n = len(ar)
+    step = int(math.sqrt(n))
+    previous = 0
+
+    while min(step, n) - 1 < n:
+        if ar[min(step, n) - 1] == target:
+            return min(step, n) - 1
+
+        if ar[min(step, n) - 1] > target:
+            break
+
+        previous = step
+        step += int(math.sqrt(n))
+
+    for i in range(min(previous, n - 1), min(step, n)):
+        if ar[i] == target:
+            return i
+
+    return -1
+
+
+def main():
+    a = list(map(int, input().split()))
+    target = int(input())
+
+    print(jumpsearch(a, target))
+
+
+if __name__ == "__main__":
+    main()
+
+
+# problem 22
+# Ceiling of a Number in Sorted Array
+
+class Solution:
+    def ceiling(self, arr: list[int], target: int) -> int:
+        left = 0
+        right = len(arr) - 1
+        result = -1
+
+        while left <= right:
+            mid = (left + right) // 2
+
+            if arr[mid] >= target:
+                result = arr[mid]
+                right = mid - 1
+            else:
+                left = mid + 1
+
+        return result
+
+
+def main():
+    a = list(map(int, input().split()))
+    target = int(input())
+
+    sol = Solution()
+    result = sol.ceiling(a, target)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
