@@ -1,7 +1,7 @@
 # problem 1
 # Guess Number
 
-Class Solution:
+class Solution:
     def __init__(self, pick: int = 1):
         self.pick = pick
 
