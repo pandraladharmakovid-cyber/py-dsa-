@@ -656,3 +656,66 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# problem 20
+# Count Occurrences in Sorted Array
+
+class Solution:
+    def countOccurrences(self, arr: list[int], target: int) -> int:
+        def first_position(arr, target):
+            left = 0
+            right = len(arr) - 1
+            position = -1
+
+            while left <= right:
+                mid = (left + right) // 2
+
+                if arr[mid] == target:
+                    position = mid
+                    right = mid - 1
+                elif arr[mid] < target:
+                    left = mid + 1
+                else:
+                    right = mid - 1
+
+            return position
+
+        def last_position(arr, target):
+            left = 0
+            right = len(arr) - 1
+            position = -1
+
+            while left <= right:
+                mid = (left + right) // 2
+
+                if arr[mid] == target:
+                    position = mid
+                    left = mid + 1
+                elif arr[mid] < target:
+                    left = mid + 1
+                else:
+                    right = mid - 1
+
+            return position
+
+        first = first_position(arr, target)
+
+        if first == -1:
+            return 0
+
+        return last_position(arr, target) - first + 1
+
+
+def main():
+    a = list(map(int, input().split()))
+    target = int(input())
+
+    sol = Solution()
+    result = sol.countOccurrences(a, target)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
