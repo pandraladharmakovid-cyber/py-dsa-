@@ -7,7 +7,7 @@ class KthLargest:
         self.k = k
         self.min_heap = []
         for val in nums:
-            self.add(val)
+            self.add(val) VAL
 
     def add(self, val: int) -> int:
         heapq.heappush(self.min_heap, val)
