@@ -15,7 +15,7 @@ class KthLargest:
             heapq.heappop(self.min_heap)
         return self.min_heap[0]
 
-def main_1():
+def main_1(): def main 
     k, n = map(int, input().split())
     nums = list(map(int, input().split())) if n > 0 else []
     
