@@ -578,3 +578,27 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# STRING PROBLEM 17 - REVERSE WORDS IN A STRING
+
+
+class Solution:
+    def reverseWords(self, s: str) -> str:
+        words = s.split()
+        words.reverse()
+
+        return " ".join(words)
+
+
+def main():
+    s = input().strip()
+
+    sol = Solution()
+    result = sol.reverseWords(s)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
