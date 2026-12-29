@@ -360,25 +360,6 @@ def main():
 if __name__ == "__main__":
     main()
 
-<<<<<<< HEAD
-
-
-def length_of_longest_substring(s: str) -> int:
-    seen = {}
-    left = max_len = 0
-
-    for right, char in enumerate(s):
-        if char in seen and seen[char] >= left:
-            left = seen[char] + 1
-        seen[char] = right
-        max_len = max(max_len, right - left + 1)
-
-    return max_len
-
-
-# Example
-print(length_of_longest_substring("abcabcbb"))  # Output: 3 ("abc")
-=======
 # STRING PROBLEM 11 - ISOMORPHIC STRINGS
 
 
@@ -554,4 +535,46 @@ def main():
 
 if __name__ == "__main__":
     main()
->>>>>>> 18eebac65efc319caed40cda6489bbafc4636a2e
+
+
+# STRING PROBLEM 16 - LONGEST PALINDROMIC SUBSTRING
+
+
+class Solution:
+    def longestPalindrome(self, s: str) -> str:
+        if not s:
+            return ""
+
+        start = 0
+        end = 0
+
+        def expand(left, right):
+            while left >= 0 and right < len(s) and s[left] == s[right]:
+                left -= 1
+                right += 1
+
+            return right - left - 1
+
+        for i in range(len(s)):
+            len1 = expand(i, i)
+            len2 = expand(i, i + 1)
+            max_len = max(len1, len2)
+
+            if max_len > end - start:
+                start = i - (max_len - 1) // 2
+                end = i + max_len // 2
+
+        return s[start:end + 1]
+
+
+def main():
+    s = input().strip()
+
+    sol = Solution()
+    result = sol.longestPalindrome(s)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
