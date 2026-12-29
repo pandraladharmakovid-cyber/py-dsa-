@@ -602,3 +602,32 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# STRING PROBLEM 18 - GROUPS OF SPECIAL-EQUIVALENT STRINGS
+
+
+class Solution:
+    def numSpecialEquivGroups(self, words: list[str]) -> int:
+        groups = set()
+
+        for word in words:
+            even = tuple(sorted(word[i] for i in range(0, len(word), 2)))
+            odd = tuple(sorted(word[i] for i in range(1, len(word), 2)))
+
+            groups.add((even, odd))
+
+        return len(groups)
+
+
+def main():
+    words = input().split()
+
+    sol = Solution()
+    result = sol.numSpecialEquivGroups(words)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
