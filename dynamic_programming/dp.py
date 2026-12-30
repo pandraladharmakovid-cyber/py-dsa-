@@ -9,7 +9,7 @@ class Solution:
         for num in nums:
             prev2, prev1 = prev1, max(prev1, prev2 + num)
 
-        return prev1 2 3 4 5 6 7 8 9 
+        return prev1 
 
 
 def main():
