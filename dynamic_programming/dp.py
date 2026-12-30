@@ -112,3 +112,39 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# Problem 5 - Maximum Product Subarray
+
+
+class Solution:
+    def maxProduct(self, nums: list[int]) -> int:
+        if not nums:
+            return 0
+
+        max_prod = nums[0]
+        min_prod = nums[0]
+        result = nums[0]
+
+        for num in nums[1:]:
+            candidates = (num, num * max_prod, num * min_prod)
+            max_prod = max(candidates)
+            min_prod = min(candidates)
+
+            result = max(result, max_prod)
+
+        return result
+
+
+def main():
+    n = int(input())
+    nums = list(map(int, input().split()))
+
+    sol = Solution()
+    result = sol.maxProduct(nums)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
