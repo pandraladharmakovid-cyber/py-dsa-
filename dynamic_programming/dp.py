@@ -1,7 +1,7 @@
 # Problem 1 - House Robber
 
 
-class Solution: well well well 
+class Solution: 
     def rob(self, nums: list[int]) -> int:
         prev2 = 0
         prev1 = 0
