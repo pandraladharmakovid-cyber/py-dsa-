@@ -82,3 +82,33 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# Problem 4 - Climbing Stairs
+
+
+class Solution:
+    def climbStairs(self, n: int) -> int:
+        if n <= 2:
+            return n
+
+        first = 1
+        second = 2
+
+        for _ in range(3, n + 1):
+            first, second = second, first + second
+
+        return second
+
+
+def main():
+    n = int(input())
+
+    sol = Solution()
+    result = sol.climbStairs(n)
+
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
