@@ -813,3 +813,21 @@ n = int(input())
 arr = list(map(int, input().split()))[:n]
 
 print(second_largest(arr))
+
+
+# PROBLEM 17 - Sum of Digits of a Number
+
+
+def sum_of_digits(number):
+    total = 0
+
+    while number > 0:
+        total += number % 10
+        number //= 10
+
+    return total
+
+
+number = int(input())
+
+print(sum_of_digits(number))
