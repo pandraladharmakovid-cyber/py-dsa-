@@ -760,3 +760,27 @@ if __name__ == "__main__":
 
     print("\nIn-order after deleting 15, 20, 1:", rbt.inorder_traversal())
     print("Tree valid:", rbt.validate())
+
+
+# PROBLEM 15 - Check for Duplicates in an Array
+
+
+def has_duplicates(arr):
+    seen = set()
+
+    for element in arr:
+        if element in seen:
+            return True
+
+        seen.add(element)
+
+    return False
+
+
+n = int(input())
+arr = list(map(int, input().split()))[:n]
+
+if has_duplicates(arr):
+    print("true")
+else:
+    print("false")
