@@ -784,3 +784,32 @@ if has_duplicates(arr):
     print("true")
 else:
     print("false")
+
+
+# PROBLEM 16 - Find Second Largest Element
+
+
+def second_largest(arr):
+    if len(arr) < 2:
+        return -1
+
+    largest = float('-inf')
+    second = float('-inf')
+
+    for element in arr:
+        if element > largest:
+            second = largest
+            largest = element
+        elif element > second and element != largest:
+            second = element
+
+    if second == float('-inf'):
+        return -1
+
+    return second
+
+
+n = int(input())
+arr = list(map(int, input().split()))[:n]
+
+print(second_largest(arr))
