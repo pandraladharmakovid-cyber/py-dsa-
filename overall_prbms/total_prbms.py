@@ -760,3 +760,74 @@ if __name__ == "__main__":
 
     print("\nIn-order after deleting 15, 20, 1:", rbt.inorder_traversal())
     print("Tree valid:", rbt.validate())
+
+
+# PROBLEM 15 - Check for Duplicates in an Array
+
+
+def has_duplicates(arr):
+    seen = set()
+
+    for element in arr:
+        if element in seen:
+            return True
+
+        seen.add(element)
+
+    return False
+
+
+n = int(input())
+arr = list(map(int, input().split()))[:n]
+
+if has_duplicates(arr):
+    print("true")
+else:
+    print("false")
+
+
+# PROBLEM 16 - Find Second Largest Element
+
+
+def second_largest(arr):
+    if len(arr) < 2:
+        return -1
+
+    largest = float('-inf')
+    second = float('-inf')
+
+    for element in arr:
+        if element > largest:
+            second = largest
+            largest = element
+        elif element > second and element != largest:
+            second = element
+
+    if second == float('-inf'):
+        return -1
+
+    return second
+
+
+n = int(input())
+arr = list(map(int, input().split()))[:n]
+
+print(second_largest(arr))
+
+
+# PROBLEM 17 - Sum of Digits of a Number
+
+
+def sum_of_digits(number):
+    total = 0
+
+    while number > 0:
+        total += number % 10
+        number //= 10
+
+    return total
+
+
+number = int(input())
+
+print(sum_of_digits(number))
