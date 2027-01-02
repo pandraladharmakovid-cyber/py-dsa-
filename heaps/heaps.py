@@ -492,3 +492,39 @@ def main_14():
 
 if __name__ == "__main__":
     main_14()
+
+
+# Problem 15: K Closest Points to Origin
+
+import heapq
+
+class Solution15:
+    def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:
+        heap = []
+
+        for x, y in points:
+            distance = x * x + y * y
+            heapq.heappush(heap, (-distance, x, y))
+
+            if len(heap) > k:
+                heapq.heappop(heap)
+
+        return [[x, y] for _, x, y in heap]
+
+def main_15():
+    line = input().split()
+    n, k = int(line[0]), int(line[1])
+
+    points = []
+    for _ in range(n):
+        x, y = map(int, input().split())
+        points.append([x, y])
+
+    sol = Solution15()
+    result = sol.kClosest(points, k)
+
+    for point in result:
+        print(point[0], point[1])
+
+if __name__ == "__main__":
+    main_15()
