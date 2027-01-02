@@ -528,3 +528,42 @@ def main_15():
 
 if __name__ == "__main__":
     main_15()
+
+
+# Problem 16: Furthest Building You Can Reach
+
+import heapq
+
+class Solution16:
+    def furthestBuilding(self, heights: list[int], bricks: int, ladders: int) -> int:
+        heap = []
+
+        for i in range(1, len(heights)):
+            difference = heights[i] - heights[i - 1]
+
+            if difference <= 0:
+                continue
+
+            heapq.heappush(heap, difference)
+
+            if len(heap) > ladders:
+                bricks -= heapq.heappop(heap)
+
+            if bricks < 0:
+                return i - 1
+
+        return len(heights) - 1
+
+def main_16():
+    line = input().split()
+    n = int(line[0])
+    bricks = int(line[1])
+    ladders = int(line[2])
+
+    heights = list(map(int, input().split()))
+
+    sol = Solution16()
+    print(sol.furthestBuilding(heights, bricks, ladders))
+
+if __name__ == "__main__":
+    main_16()
