@@ -464,3 +464,106 @@ def main_13():
 
 if __name__ == "__main__":
     main_13()
+
+
+# Problem 14: Kth Largest Element in an Array
+
+import heapq
+
+class Solution14:
+    def findKthLargest(self, nums: list[int], k: int) -> int:
+        heap = []
+
+        for num in nums:
+            heapq.heappush(heap, num)
+
+            if len(heap) > k:
+                heapq.heappop(heap)
+
+        return heap[0]
+
+def main_14():
+    line = input().split()
+    n, k = int(line[0]), int(line[1])
+    nums = list(map(int, input().split()))
+
+    sol = Solution14()
+    print(sol.findKthLargest(nums, k))
+
+if __name__ == "__main__":
+    main_14()
+
+
+# Problem 15: K Closest Points to Origin
+
+import heapq
+
+class Solution15:
+    def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:
+        heap = []
+
+        for x, y in points:
+            distance = x * x + y * y
+            heapq.heappush(heap, (-distance, x, y))
+
+            if len(heap) > k:
+                heapq.heappop(heap)
+
+        return [[x, y] for _, x, y in heap]
+
+def main_15():
+    line = input().split()
+    n, k = int(line[0]), int(line[1])
+
+    points = []
+    for _ in range(n):
+        x, y = map(int, input().split())
+        points.append([x, y])
+
+    sol = Solution15()
+    result = sol.kClosest(points, k)
+
+    for point in result:
+        print(point[0], point[1])
+
+if __name__ == "__main__":
+    main_15()
+
+
+# Problem 16: Furthest Building You Can Reach
+
+import heapq
+
+class Solution16:
+    def furthestBuilding(self, heights: list[int], bricks: int, ladders: int) -> int:
+        heap = []
+
+        for i in range(1, len(heights)):
+            difference = heights[i] - heights[i - 1]
+
+            if difference <= 0:
+                continue
+
+            heapq.heappush(heap, difference)
+
+            if len(heap) > ladders:
+                bricks -= heapq.heappop(heap)
+
+            if bricks < 0:
+                return i - 1
+
+        return len(heights) - 1
+
+def main_16():
+    line = input().split()
+    n = int(line[0])
+    bricks = int(line[1])
+    ladders = int(line[2])
+
+    heights = list(map(int, input().split()))
+
+    sol = Solution16()
+    print(sol.furthestBuilding(heights, bricks, ladders))
+
+if __name__ == "__main__":
+    main_16()
