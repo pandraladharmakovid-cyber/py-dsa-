@@ -464,3 +464,31 @@ def main_13():
 
 if __name__ == "__main__":
     main_13()
+
+
+# Problem 14: Kth Largest Element in an Array
+
+import heapq
+
+class Solution14:
+    def findKthLargest(self, nums: list[int], k: int) -> int:
+        heap = []
+
+        for num in nums:
+            heapq.heappush(heap, num)
+
+            if len(heap) > k:
+                heapq.heappop(heap)
+
+        return heap[0]
+
+def main_14():
+    line = input().split()
+    n, k = int(line[0]), int(line[1])
+    nums = list(map(int, input().split()))
+
+    sol = Solution14()
+    print(sol.findKthLargest(nums, k))
+
+if __name__ == "__main__":
+    main_14()
